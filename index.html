@@ -1,129 +1,249 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#173f35"><title>河內六人旅遊記帳</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f3a">
+<title>河內六人旅行｜共同記帳</title>
+<style>
+:root{--green:#173f3a;--mint:#e8f2ed;--cream:#f7f5ef;--ink:#20302d;--muted:#73817c;--line:#e4e9e4;--orange:#d97736;--red:#b94b42}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif}
+header{background:var(--green);color:white;padding:24px 18px 28px;border-radius:0 0 24px 24px}
+.wrap{max-width:980px;margin:auto;padding:0 14px}
+.eyebrow{font-size:12px;letter-spacing:2px;opacity:.75}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:24px;margin:8px 0 4px}.sub{font-size:13px;opacity:.8}
+main{max-width:980px;margin:18px auto 50px;padding:0 14px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}
+.tab{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 14px;border-radius:999px;white-space:nowrap;font-weight:650}
+.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #173f3a08}
+.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:22px;font-weight:800;margin-top:7px;overflow-wrap:anywhere}.metric small{font-size:12px;font-weight:500;color:var(--muted)}
+.section{font-size:17px;margin:20px 2px 10px}.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}
+input,select,textarea{font:inherit;color:var(--ink);background:white;border:1px solid #dce4df;border-radius:10px;padding:11px;width:100%;min-width:0}
+label{font-size:12px;color:var(--muted);display:block;margin:0 0 6px}
+.field{margin:10px 0}.btn{border:0;border-radius:11px;background:var(--green);color:white;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.btn.light{background:var(--mint);color:var(--green)}.btn.orange{background:var(--orange)}.btn.small{padding:8px 11px;font-size:12px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.person{display:flex;gap:8px;align-items:center;background:#f7faf8;border:1px solid var(--line);border-radius:11px;padding:9px}
+.person input[type=checkbox]{width:auto;accent-color:var(--green)}
+.person input[type=text]{border:0;background:transparent;padding:3px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}
+.badge{font-size:11px;border-radius:20px;padding:4px 8px;background:var(--mint);color:var(--green);white-space:nowrap}
+.expense{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.expense:last-child{border:0}.expense strong{display:block;font-size:14px}.expense small{color:var(--muted);font-size:12px}
+.amount{text-align:right;font-weight:750;white-space:nowrap}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+.notice{background:#fff7ed;border:1px solid #f5dfc8;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;color:#76512e}
+.personbal{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line);gap:8px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:24px 0}
+@media(max-width:620px){.grid{grid-template-columns:1fr 1fr}.grid .card:last-child{grid-column:span 2}.formgrid{grid-template-columns:1fr 1fr}.people{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}.metric{font-size:19px}}
+
+.receipt-box{border:1px dashed #b9c9bf;background:#f8fbf8;border-radius:12px;padding:12px;margin:12px 0}
+.receipt-preview{display:none;max-width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-top:10px}
+.receipt-thumb{width:54px;height:54px;object-fit:cover;border-radius:9px;vertical-align:middle;margin-right:8px}
+.ocr-status{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="headrow"><div><div class="eyebrow">VIETNAM · HANOI & HA LONG BAY</div><h1>河內六人旅行記帳</h1><div class="sub">2026.12.23 — 12.27　｜　共同旅遊基金</div></div><span style="font-size:34px">🛵</span></div>
+</div></header>
+<main>
+<div class="tabs">
+ <button class="tab active" data-tab="overview">總覽</button><button class="tab" data-tab="add">新增開銷</button><button class="tab" data-tab="people">六人分帳</button><button class="tab" data-tab="history">行前已結清</button><button class="tab" data-tab="settings">基金設定</button>
+</div>
+<section class="panel active" id="overview">
+ <div class="grid">
+  <div class="card"><div class="metric-label">目前越南盾餘額</div><div class="metric" id="remainVnd">尚未設定</div><div class="hint" id="remainTwd">請先輸入兌換後越南盾</div></div>
+  <div class="card"><div class="metric-label">已記錄旅遊支出</div><div class="metric" id="spentVnd">₫0</div><div class="hint" id="spentTwd">約 NT$0</div></div>
+  <div class="card"><div class="metric-label">共同基金原始預算</div><div class="metric">NT$39,000</div><div class="hint">六人共同使用・平均每人 NT$6,500</div></div>
+ </div>
+ <div class="card">
+  <div class="row between"><h2 class="section" style="margin:0">旅遊基金使用率</h2><strong id="percent">0%</strong></div>
+  <div style="height:10px;background:#edf1ed;border-radius:20px;margin:14px 0;overflow:hidden"><div id="progress" style="height:100%;width:0;background:#d97736;border-radius:20px"></div></div>
+  <div class="hint" id="rateText">兌換匯率尚未設定</div>
+ </div>
+ <h2 class="section">最近開銷</h2><div class="card" id="recent"><div class="empty">目前還沒有旅遊開銷，新增第一筆吧！</div></div>
+ <div class="notice" style="margin-top:14px">記帳方式：輸入實際支付的越南盾金額，系統依六人或指定成員平均分攤。行前已結清項目只供查閱，不會再次從 NT$39,000 扣除。</div>
+</section>
+<section class="panel" id="add">
+ <div class="card">
+  <h2 class="section" style="margin-top:0">新增一筆旅遊開銷</h2>
+  <div class="formgrid">
+   <div class="field"><label>日期</label><input id="date" type="date"></div>
+   <div class="field"><label>類別</label><select id="category"><option>餐飲</option><option>交通</option><option>門票／活動</option><option>購物</option><option>住宿</option><option>其他</option></select></div>
+   <div class="field"><label>消費項目</label><input id="item" placeholder="例如：河粉、Grab、咖啡"></div>
+   <div class="field"><label>金額（越南盾 VND）</label><input id="amount" type="number" min="1" placeholder="例如：250000" inputmode="numeric"></div>
+  </div>
+  <div class="field"><label>備註（選填）</label><input id="memo" placeholder="例如：晚餐、六人一起"></div>
+  <div class="receipt-box">
+   <b>📷 收據拍照記帳（選填）</b><p class="hint">可直接開啟手機相機拍攝，或從相簿選擇。也可只保存照片，不使用辨識。</p>
+   <input id="receiptPhoto" type="file" accept="image/*" capture="environment">
+   <img id="receiptPreview" class="receipt-preview" alt="收據預覽">
+   <div class="row" style="margin-top:9px;flex-wrap:wrap"><button type="button" class="btn light" id="runOcr">辨識收據文字</button><span class="hint">辨識結果請人工核對</span></div>
+   <div id="ocrStatus" class="ocr-status">尚未選擇照片。</div>
+  </div>
+  <div class="field"><label>由哪些人分攤（預設六人平均）</label><div class="people" id="splitPeople"></div><div class="hint">勾選的人數會平均分攤這筆費用；例如只勾一人，就是個人支出。</div></div>
+  <button class="btn" style="width:100%;margin-top:8px" id="saveExpense">＋ 儲存開銷</button>
+ </div>
+ <h2 class="section">本趟開銷明細</h2><div class="card" id="allExpenses"><div class="empty">尚無資料</div></div>
+</section>
+<section class="panel" id="people">
+ <div class="card">
+  <h2 class="section" style="margin-top:0">六人分帳統計</h2><div class="hint">每筆費用依勾選成員平均拆分；金額以越南盾顯示。可在「基金設定」修改旅伴名稱。</div>
+  <div id="balances" style="margin-top:12px"></div>
+ </div>
+ <h2 class="section">分攤明細</h2><div class="card" id="shareDetails"></div>
+</section>
+<section class="panel" id="history">
+ <div class="notice">以下資料來自你提供的 Excel，屬於行前已結清費用，僅供六人查閱。各工作表原始總額照表呈現，不納入本次 NT$39,000 現金基金餘額。</div>
+ <div id="prepaid"></div>
+</section>
+<section class="panel" id="settings">
+
+ <div class="card" style="margin-bottom:12px">
+  <h2 class="section" style="margin-top:0">☁️ 六人雲端同步</h2>
+  <p class="hint">六位旅伴登入同一個旅行帳本後，新增開銷、修改姓名及兌換金額都會同步到其他手機。請先依套件內 README 建立 Supabase 專案及資料表。</p>
+  <div class="field"><label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"></div>
+  <div class="field"><label>Supabase anon / publishable key</label><input id="sbKey" placeholder="公開 anon / publishable key"></div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn light" id="saveCloudConfig">儲存雲端設定</button><span id="cloudStatus" class="badge">尚未連線</span></div>
+  <div class="formgrid" style="margin-top:10px">
+   <div class="field"><label>共同登入 Email</label><input id="cloudEmail" type="email" placeholder="旅行團隊登入 Email"></div>
+   <div class="field"><label>共同登入密碼</label><input id="cloudPassword" type="password" placeholder="Supabase 帳號密碼"></div>
+  </div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn" id="cloudLogin">登入並同步</button><button class="btn light" id="cloudLogout">登出</button></div>
+  <p class="hint" id="cloudMessage" style="margin-top:10px">尚未登入雲端。未登入時仍可在本機記帳。</p>
+  <p class="hint">安全提醒：只填 Supabase 的公開 anon / publishable key，絕不可將 service_role / secret key 放進網站。</p>
+ </div>
+ <div class="card">
+  <h2 class="section" style="margin-top:0">現金兌換設定</h2>
+  <div class="notice">帶去兌換的現金：<b>NT$39,000</b>。請在河內實際兌換完成後，輸入「實際拿到多少越南盾」，系統才會計算正確匯率與剩餘現金。</div>
+  <div class="field"><label>實際兌換所得（VND）</label><input id="exchange" type="number" min="1" placeholder="例如：30000000" inputmode="numeric"></div>
+  <div class="hint" id="ratePreview">每 1 TWD = — VND</div>
+  <button class="btn" id="saveExchange" style="margin-top:12px">儲存兌換金額</button>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h2 class="section" style="margin-top:0">旅伴名稱</h2><div class="hint">目前先以旅伴 1～6 作為欄位，請自行改成六位旅伴的名字。</div>
+  <div id="nameInputs" class="formgrid"></div><button class="btn light" id="saveNames" style="margin-top:12px">儲存姓名</button>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h2 class="section" style="margin-top:0">資料備份與共用</h2>
+  <p class="hint">資料會自動保存在目前裝置的瀏覽器。若六人要在不同手機查看同一份帳本，請定期匯出 JSON 備份，再在另一台裝置匯入；目前版本不會自動跨裝置同步。</p>
+  <div class="row" style="flex-wrap:wrap"><button class="btn light" id="export">匯出備份</button><label class="btn light" style="cursor:pointer">匯入備份<input id="importFile" type="file" accept=".json,application/json" style="display:none"></label><button class="btn light" id="csv">下載開銷 CSV</button></div>
+  <p class="hint" style="margin-top:12px">提醒：請勿清除瀏覽器資料前忘記匯出備份。</p>
+ </div>
+</section>
+<footer>河內 × 下龍灣｜六人共同旅遊帳本<br>資料儲存於此裝置瀏覽器</footer>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<style>
-:root{--green:#173f35;--mint:#eaf3ed;--paper:#f7f8f4;--ink:#20312b;--muted:#6b7b73;--line:#dce5df;--orange:#c46b35}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}header{background:var(--green);color:white;padding:24px 18px 20px;border-radius:0 0 22px 22px}header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#dce9e2;font-size:13px}.wrap{max-width:760px;margin:auto;padding:14px 14px 44px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #163c3010}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--mint);border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:20px;display:block;margin-top:5px;overflow-wrap:anywhere}.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tabs button{white-space:nowrap;background:#e7eee9;color:var(--green)}button{border:0;border-radius:10px;padding:11px 14px;background:var(--green);color:white;font-weight:650;font-size:14px;cursor:pointer}button.secondary{background:#e8efea;color:var(--green)}button.warn{background:#fff0e7;color:#9b4b20}button:disabled{opacity:.5}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;color:var(--ink)}label{font-size:13px;color:var(--muted);display:block;margin:10px 0 5px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.expense{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.expense img{width:58px;height:58px;object-fit:cover;border-radius:9px}.expense .info{flex:1;min-width:0}.expense strong{display:block}.expense small{color:var(--muted)}.expense b{white-space:nowrap}.pill{display:inline-block;background:#edf4ef;color:#2d654d;padding:3px 8px;border-radius:99px;font-size:11px}.member{display:inline-flex;align-items:center;gap:5px;margin:4px 10px 4px 0;font-size:13px}.member input{width:auto}.notice{padding:10px 12px;background:#fff5e9;border-radius:10px;color:#86552d;font-size:12px;line-height:1.6}.status{font-size:12px;color:var(--muted);margin-top:8px}.photo-preview{max-width:100%;max-height:240px;border-radius:12px;margin-top:10px}.section-title{font-size:16px;margin:0 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}#loginPanel{max-width:480px;margin:18px auto}a{color:inherit}@media(min-width:620px){.grid.three{grid-template-columns:repeat(3,1fr)}}
-</style>
-</head>
-<body>
-<header><h1>河內・下龍灣 六人旅遊記帳</h1><p>2026.12.23 — 12.27｜共同基金・越南盾・六人分帳</p></header>
-<main class="wrap">
-<section id="loginPanel" class="card">
-<h2 class="section-title">連接雲端帳本</h2>
-<p class="muted">六位旅伴請使用同一組共用帳號登入，才能同步查看同一本帳。</p>
-<label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co">
-<label>Supabase anon / publishable key</label><input id="sbKey" placeholder="公開 anon key">
-<div class="row"><div><label>共用帳號 Email</label><input id="email" type="email"></div><div><label>密碼</label><input id="password" type="password"></div></div>
-<div class="actions" style="margin-top:12px"><button id="connectBtn">連線並登入</button><button class="secondary" id="localBtn">先使用本機模式</button></div>
-<div class="status" id="loginStatus">尚未連線。雲端同步需要先完成 Supabase 設定。</div>
-</section>
-<section id="app" class="hidden">
-<div class="grid three">
-<div class="metric"><small>共同基金（原始新台幣）</small><strong>NT$39,000</strong></div>
-<div class="metric"><small>換匯取得越南盾</small><strong id="vndTotal">尚未設定</strong></div>
-<div class="metric"><small>剩餘越南盾</small><strong id="remaining">—</strong></div>
-</div>
-<div class="card">
-<h2 class="section-title">換匯設定</h2><div class="row"><div><label>實際換得越南盾（VND）</label><input id="exchangeVnd" type="number" min="0" placeholder="輸入現場實際換得金額"></div><div><label>參考匯率（VND / TWD）</label><input id="rate" readonly></div></div>
-<p class="muted">以 NT$39,000 為共同基金基準，請輸入實際換到的越南盾總額。</p><button id="saveExchange">儲存換匯金額</button>
-</div>
-<div class="tabs"><button data-tab="expenses">旅途中消費</button><button data-tab="add">新增／拍照記帳</button><button data-tab="prepaid">行前已結清費用</button><button data-tab="people">旅伴設定</button></div>
-<section id="tab-expenses" class="card"><h2 class="section-title">消費紀錄</h2><div id="expenseList"></div><div class="actions"><button class="secondary" id="exportCsv">匯出 CSV</button><button class="secondary" id="backup">備份 JSON</button></div></section>
-<section id="tab-add" class="card hidden">
-<h2 class="section-title">新增一筆消費</h2>
-<label>收據照片（可拍照或從相簿選取）</label><input id="receipt" type="file" accept="image/*" capture="environment">
-<img id="preview" class="photo-preview hidden" alt="收據預覽">
-<div class="actions" style="margin-top:9px"><button class="secondary" id="ocrBtn">辨識收據文字</button><span class="muted" id="ocrStatus">可選擇辨識，也可直接手動填寫。</span></div>
-<div class="notice" style="margin-top:10px">辨識結果僅供填表參考，請核對收據上的金額與日期；按下「新增消費」才會正式入帳。</div>
-<label>消費項目／店家</label><input id="merchant" placeholder="例如：河內晚餐、Grab 車資">
-<div class="row"><div><label>金額（VND）</label><input id="amount" type="number" min="0" placeholder="例如 250000"></div><div><label>消費日期</label><input id="date" type="date"></div></div>
-<label>分類</label><select id="category"><option>餐飲</option><option>交通</option><option>門票／活動</option><option>住宿</option><option>購物</option><option>其他</option></select>
-<label>付款人</label><select id="payer"></select>
-<label>分帳對象（預設六人均分）</label><div id="splitMembers"></div>
-<label>備註</label><textarea id="memo" rows="2" placeholder="可填寫品項、用途或補充說明"></textarea>
-<button id="addExpense" style="width:100%;margin-top:14px">新增消費並同步</button><div id="addStatus" class="status"></div>
-</section>
-<section id="tab-prepaid" class="card hidden"><h2 class="section-title">行前已結清費用</h2><p class="muted">此區僅供查看，不會從本次 NT$39,000 共同基金再次扣款。</p><div id="prepaidList"></div><div class="notice">目前這份新版本尚未匯入原 Excel 的行前費用明細。請先將原始資料匯入或補登後再使用此區。</div></section>
-<section id="tab-people" class="card hidden"><h2 class="section-title">六位旅伴</h2><p class="muted">可修改顯示姓名；請六位旅伴使用相同設定。</p><div id="peopleList"></div><button id="savePeople" style="margin-top:12px">儲存旅伴姓名</button></section>
-<div class="status" id="syncStatus">本機模式</div>
-</section>
-</main>
 <script>
-const $=id=>document.getElementById(id);
-const defaults={members:["旅伴1","旅伴2","旅伴3","旅伴4","旅伴5","旅伴6"],exchangeVnd:0,expenses:[],prepaidExpenses:[]};
-let state=JSON.parse(localStorage.getItem("hanoi6-state")||"null")||structuredClone(defaults), supabase=null,user=null,channel=null,receiptFile=null,localMode=false;
-const saveLocal=()=>localStorage.setItem("hanoi6-state",JSON.stringify(state));
-const money=n=>Number(n||0).toLocaleString("en-US");
-const remaining=()=>Number(state.exchangeVnd||0)-state.expenses.reduce((s,e)=>s+Number(e.amount||0),0);
+const PREPAID=[
+ {name:"佳霖祈二",total:26515,paid:null,items:[["河內住宿 12/23–12/25",1590,"台幣"],["下龍灣住宿 12/25–12/26",904,"台幣"],["河內住宿 12/26–12/27",717,"台幣"],["簽證",838,"台幣"],["機票 0072",12057,"台幣"],["小港機場接送去程",298,"台幣"],["郵輪",1799,"台幣"],["小港機場接送回程",312,"台幣"],["機場→河內包車",165,"越南盾支付"],["河內→下龍灣包車",535,"越南盾支付"],["下龍灣→河內",600,"越南盾支付"],["河內→機場",200,"越南盾支付"],["五天開銷預收",6500,"越南盾支付"]]},
+ {name:"媽媽叔叔",total:27996,paid:28000,items:[["河內住宿 12/23–12/25",1590,""],["下龍灣住宿 12/25–12/26",904,""],["河內住宿 12/26–12/27",717,""],["簽證",838,""],["機票（媽、叔叔）",13538,""],["小港機場接送去程",298,""],["機場→河內包車",165,""],["河內→下龍灣包車",535,""],["下龍灣→河內",600,""],["河內→機場",200,""],["郵輪",1799,""],["小港機場接送回程",312,""],["五天開銷預收",6500,""]]},
+ {name:"祈二爸媽",total:28750,paid:28750,items:[["河內住宿 12/23–12/25",1590,""],["下龍灣住宿 12/25–12/26",904,""],["河內住宿 12/26–12/27",717,""],["簽證",847,""],["機票",14283,""],["小港機場接送去程",298,""],["機場→河內包車",165,""],["河內→下龍灣包車",535,""],["下龍灣→河內",600,""],["河內→機場",200,""],["郵輪",1799,""],["小港機場接送回程",312,""],["兌換現金",6500,""]]}
+];
+const KEY="hanoi6ledger_v1";
+let state={people:["旅伴1","旅伴2","旅伴3","旅伴4","旅伴5","旅伴6"],exchange:0,expenses:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)state={...state,...saved}}catch(e){}
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n||0).toLocaleString("en-US"), vnd=n=>"₫"+fmt(n), twd=n=>"NT$"+fmt(n);
+let supabaseClient=null, cloudChannel=null, cloudBusy=false, cloudReady=false, receiptFile=null;
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify(state));render();
+ if(supabaseClient && cloudReady && !cloudBusy) pushCloud();
+}
+async function pushCloud(){
+ if(!supabaseClient || !cloudReady || cloudBusy) return;
+ cloudBusy=true;
+ try{
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user) return;
+  const {error}=await supabaseClient.from("trip_state").upsert({id:"hanoi-6",state:state,updated_at:new Date().toISOString()});
+  if(error) throw error;
+  setCloudStatus("已同步","success","資料已同步至雲端，其他旅伴可即時查看。");
+ }catch(e){setCloudStatus("同步失敗","error","雲端同步失敗："+(e.message||"請檢查設定與網路"))}
+ finally{cloudBusy=false}
+}
+function setCloudStatus(label,kind,msg){
+ const el=$("cloudStatus");if(el){el.textContent=label;el.style.background=kind==="success"?"#e8f2ed":kind==="error"?"#fdebea":"#f1f3f1";el.style.color=kind==="error"?"#a33": "var(--green)"}
+ if($("cloudMessage") && msg) $("cloudMessage").textContent=msg;
+}
+async function connectCloud(){
+ const cfg=JSON.parse(localStorage.getItem("hanoi6cloud")||"{}");
+ if(!cfg.url||!cfg.key||!window.supabase){setCloudStatus("未設定","error","請填入 Supabase Project URL 與公開 anon / publishable key。");return}
+ if(!supabaseClient) supabaseClient=window.supabase.createClient(cfg.url,cfg.key);
+ const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+ if(!email||!password){setCloudStatus("需登入","error","請輸入共同登入 Email 與密碼。");return}
+ setCloudStatus("連線中","","正在登入雲端…");
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){setCloudStatus("登入失敗","error",error.message);return}
+ cloudReady=true;
+ const {data:row,error:readError}=await supabaseClient.from("trip_state").select("state").eq("id","hanoi-6").maybeSingle();
+ if(readError){cloudReady=false;setCloudStatus("讀取失敗","error",readError.message);return}
+ if(row && row.state){state={...state,...row.state};localStorage.setItem(KEY,JSON.stringify(state));render()}
+ else {await pushCloud()}
+ if(cloudChannel) await supabaseClient.removeChannel(cloudChannel);
+ cloudChannel=supabaseClient.channel("hanoi6-live")
+  .on("postgres_changes",{event:"UPDATE",schema:"public",table:"trip_state",filter:"id=eq.hanoi-6"},payload=>{
+    if(payload.new && payload.new.state){state={...state,...payload.new.state};localStorage.setItem(KEY,JSON.stringify(state));render()}
+  }).subscribe();
+ setCloudStatus("雲端已連線","success","登入成功！此裝置已連接共同帳本。");
+}
+async function disconnectCloud(){
+ cloudReady=false;
+ if(cloudChannel && supabaseClient) await supabaseClient.removeChannel(cloudChannel);
+ cloudChannel=null;
+ if(supabaseClient) await supabaseClient.auth.signOut();
+ setCloudStatus("已登出","","已登出雲端；本機資料仍保留。");
+}
+
+function rate(){return state.exchange/39000}
+function totalSpent(){return state.expenses.reduce((s,e)=>s+Number(e.amount),0)}
+function memberTotals(){return state.people.map((p,i)=>({name:p,index:i,total:state.expenses.reduce((s,e)=>s+(e.shares.includes(i)?Number(e.amount)/e.shares.length:0),0)}))}
+function tabs(){document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));render()})}
 function render(){
-$("vndTotal").textContent=state.exchangeVnd?money(state.exchangeVnd)+" ₫":"尚未設定";
-$("remaining").textContent=state.exchangeVnd?money(remaining())+" ₫":"—";
-$("rate").value=state.exchangeVnd?(state.exchangeVnd/39000).toFixed(2):"";
-$("exchangeVnd").value=state.exchangeVnd||"";
-$("payer").innerHTML=state.members.map((m,i)=>'<option value="'+i+'">'+esc(m)+'</option>').join("");
-$("splitMembers").innerHTML=state.members.map((m,i)=>'<label class="member"><input type="checkbox" value="'+i+'" checked> '+esc(m)+'</label>').join("");
-$("peopleList").innerHTML=state.members.map((m,i)=>'<label>旅伴 '+(i+1)+'</label><input data-member="'+i+'" value="'+esc(m)+'">').join("");
-$("expenseList").innerHTML=state.expenses.length?state.expenses.slice().reverse().map(e=>'<div class="expense">'+(e.photoUrl?'<img src="'+e.photoUrl+'" alt="收據">':'<div style="width:58px;height:58px;background:#edf3ef;border-radius:9px;display:grid;place-items:center">🧾</div>')+'<div class="info"><strong>'+esc(e.merchant||e.category)+'</strong><small>'+esc(e.date||"")+' · '+esc(e.category||"其他")+' · '+esc(state.members[e.payer]||"")+'</small><small>'+esc(e.splits.map(i=>state.members[i]).join("、"))+'</small></div><b>'+money(e.amount)+' ₫</b><button class="warn" data-delete="'+e.id+'">刪除</button></div>').join(""):'<p class="muted">尚無旅途中消費。</p>';
-$("prepaidList").innerHTML=state.prepaidExpenses.length?state.prepaidExpenses.map(e=>'<div class="expense"><div class="info"><strong>'+esc(e.name||e.item||"行前費用")+'</strong><small>'+esc(e.date||"")+' · 已結清</small></div><b>'+esc(e.amount||"")+'</b></div>').join(""):'<p class="muted">尚未匯入行前費用。</p>';
+ const spent=totalSpent(),r=rate(),remaining=state.exchange-spent;
+ $("remainVnd").textContent=state.exchange?vnd(remaining):"尚未設定";
+ $("remainTwd").textContent=state.exchange?"約 "+twd(remaining/r)+"（依兌換匯率估算）":"請先輸入兌換後越南盾";
+ $("spentVnd").textContent=vnd(spent);$("spentTwd").textContent=state.exchange?"約 "+twd(spent/r):"尚未設定兌換匯率";
+ const pct=state.exchange?Math.min(100,spent/state.exchange*100):0;$("percent").textContent=pct.toFixed(1)+"%";$("progress").style.width=pct+"%";
+ $("rateText").textContent=state.exchange?"實際匯率：1 TWD ≈ "+r.toFixed(2)+" VND｜已使用 "+pct.toFixed(1)+"%":"兌換匯率尚未設定";
+ const recent=[...state.expenses].reverse().slice(0,5);$("recent").innerHTML=recent.length?recent.map(expenseHTML).join(""):'<div class="empty">目前還沒有旅遊開銷，新增第一筆吧！</div>';
+ $("allExpenses").innerHTML=state.expenses.length?[...state.expenses].reverse().map(expenseHTML).join(""):'<div class="empty">尚無資料</div>';
+ $("balances").innerHTML=memberTotals().map(x=>`<div class="personbal"><span>${esc(x.name)}</span><b>${vnd(x.total)}</b></div>`).join("");
+ $("shareDetails").innerHTML=state.expenses.length?[...state.expenses].reverse().map(e=>`<div class="expense"><div><strong>${esc(e.item)}</strong><small>${e.date}・${e.shares.map(i=>esc(state.people[i])).join("、")}</small></div><div class="amount">${vnd(e.amount/e.shares.length)}<small style="display:block">每人</small></div></div>`).join(""):'<div class="empty">新增開銷後會顯示分攤明細</div>';
+ $("prepaid").innerHTML=PREPAID.map(g=>`<div class="card" style="margin-top:12px"><div class="row between"><div><b>${esc(g.name)}</b><div class="hint">Excel 工作表原始資料</div></div><div style="text-align:right"><b>${twd(g.total)}</b><div class="hint">已結清 ${g.paid===null?"（表中未填金額）":twd(g.paid)}</div></div></div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>項目</th><th>金額</th><th>幣別／備註</th></tr></thead><tbody>${g.items.map(it=>`<tr><td>${esc(it[0])}</td><td>${fmt(it[1])}</td><td>${esc(it[2]||"原表未標示")}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
+ $("exchange").value=state.exchange||"";$("ratePreview").textContent=state.exchange?"每 1 TWD = "+r.toFixed(2)+" VND":"每 1 TWD = — VND";
+ $("nameInputs").innerHTML=state.people.map((p,i)=>`<div class="field"><label>旅伴 ${i+1}</label><input data-person="${i}" value="${esc(p)}"></div>`).join("");
+ renderSplit();
 }
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function cloudSave(){
-saveLocal();if(!supabase||!user){$("syncStatus").textContent="已儲存於此裝置；尚未雲端同步";return;}
-$("syncStatus").textContent="同步中…";
-const {error}=await supabase.from("trip_state").upsert({id:"hanoi-6",state:state,updated_at:new Date().toISOString()},{onConflict:"id"});
-$("syncStatus").textContent=error?"雲端同步失敗："+error.message:"已同步至雲端";
-}
-async function loadCloud(){
-const {data,error}=await supabase.from("trip_state").select("state").eq("id","hanoi-6").maybeSingle();
-if(error)throw error;if(data?.state){state={...structuredClone(defaults),...data.state};saveLocal();}else await cloudSave();
-render();
-channel=supabase.channel("hanoi6-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"trip_state",filter:"id=eq.hanoi-6"},payload=>{if(payload.new?.state){state={...structuredClone(defaults),...payload.new.state};saveLocal();render();$("syncStatus").textContent="已收到旅伴的最新更新";}}).subscribe();
-}
-$("connectBtn").onclick=async()=>{
-try{const url=$("sbUrl").value.trim(),key=$("sbKey").value.trim();if(!url||!key)throw Error("請填入 Supabase URL 與公開 anon key");
-localStorage.setItem("hanoi6-url",url);localStorage.setItem("hanoi6-key",key);
-supabase=window.supabase.createClient(url,key);const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;user=data.user;await loadCloud();$("loginPanel").classList.add("hidden");$("app").classList.remove("hidden");
-}catch(e){$("loginStatus").textContent="連線失敗："+e.message;}
+function renderSplit(){ $("splitPeople").innerHTML=state.people.map((p,i)=>`<label class="person"><input type="checkbox" value="${i}" checked><input type="text" value="${esc(p)}" readonly></label>`).join("")}
+function expenseHTML(e){return `<div class="expense"><div>${e.photoUrl?`<a href="${e.photoUrl}" target="_blank" rel="noopener"><img class="receipt-thumb" src="${e.photoUrl}" alt="收據照片"></a>`:""}<strong>${esc(e.item)} <span class="badge">${esc(e.category)}</span></strong><small>${e.date}・${e.shares.map(i=>esc(state.people[i])).join("、")}${e.memo?"・"+esc(e.memo):""}${e.photoUrl?"・有收據照片":""}</small></div><div class="amount">${vnd(e.amount)}<button class="btn small light" style="display:block;margin:7px 0 0 auto" onclick="removeExpense('${e.id}')">刪除</button></div></div>`}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.removeExpense=async id=>{if(!confirm("確定刪除這筆開銷？"))return;const old=state.expenses.find(e=>e.id===id);if(old?.photoPath&&supabaseClient&&cloudReady){const {error}=await supabaseClient.storage.from("receipts").remove([old.photoPath]);if(error)alert("照片刪除失敗，但會先刪除帳目："+error.message)}state.expenses=state.expenses.filter(e=>e.id!==id);persist()}
+$("date").value=new Date().toLocaleDateString("en-CA");
+$("receiptPhoto").onchange=()=>{receiptFile=$("receiptPhoto").files[0]||null;if(receiptFile){$("receiptPreview").src=URL.createObjectURL(receiptFile);$("receiptPreview").style.display="block";$("ocrStatus").textContent="照片已選取。可直接保存，或按「辨識收據文字」。"}else{$("receiptPreview").style.display="none"}};
+$("runOcr").onclick=async()=>{if(!receiptFile){$("ocrStatus").textContent="請先拍攝或選擇收據照片。";return}if(!window.Tesseract){$("ocrStatus").textContent="辨識套件載入失敗，請手動輸入。";return}$("runOcr").disabled=true;$("ocrStatus").textContent="正在辨識…";try{const r=await Tesseract.recognize(receiptFile,"eng",{logger:m=>{if(m.status==="recognizing text")$("ocrStatus").textContent="辨識中："+Math.round(m.progress*100)+"%"}});const txt=r.data.text||"";const nums=[...txt.matchAll(/(?:VND|VNĐ|đ|₫)?\s*([0-9][0-9., ]{2,})\s*(?:VND|VNĐ|đ|₫)?/gi)].map(x=>Number(x[1].replace(/[., ]/g,""))).filter(n=>n>=1000&&n<100000000);if(nums.length)$("amount").value=Math.max(...nums);const line=txt.split("\n").map(x=>x.trim()).find(x=>x.length>2&&x.length<55);if(line&&!$("item").value)$("item").value=line;$("ocrStatus").textContent=nums.length?"已擷取文字並猜測金額，請核對店家、日期與金額後再儲存。":"辨識完成，但未能可靠判斷金額；請手動輸入。"}catch(e){$("ocrStatus").textContent="辨識失敗，仍可手動輸入並保存照片。"}finally{$("runOcr").disabled=false}};
+$("saveExpense").onclick=async()=>{const item=$("item").value.trim(),amount=Number($("amount").value),shares=[...$("splitPeople").querySelectorAll('input[type=checkbox]:checked')].map(x=>Number(x.value));if(!item||!amount||amount<=0||!shares.length){alert("請填寫消費項目、正確金額，並至少選擇一位分攤成員。");return}const saveBtn=$("saveExpense");saveBtn.disabled=true;let photoPath=null,photoUrl=null;try{if(receiptFile&&supabaseClient&&cloudReady){const ext=(receiptFile.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase()||"jpg";const {data:{user}}=await supabaseClient.auth.getUser();photoPath=user.id+"/"+crypto.randomUUID()+"."+ext;const {error}=await supabaseClient.storage.from("receipts").upload(photoPath,receiptFile,{contentType:receiptFile.type||"image/jpeg",upsert:false});if(error)throw error;const {data,error:urlError}=await supabaseClient.storage.from("receipts").createSignedUrl(photoPath,60*60*24*365);if(urlError)throw urlError;photoUrl=data.signedUrl}else if(receiptFile){photoUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(receiptFile)})}state.expenses.push({id:crypto.randomUUID(),date:$("date").value||new Date().toLocaleDateString("en-CA"),category:$("category").value,item,amount,memo:$("memo").value.trim(),shares,photoPath,photoUrl});persist();$("item").value="";$("amount").value="";$("memo").value="";$("receiptPhoto").value="";receiptFile=null;$("receiptPreview").style.display="none";$("ocrStatus").textContent="尚未選擇照片。";document.querySelector('[data-tab="overview"]').click()}catch(e){alert("儲存失敗："+e.message+"。請檢查 Supabase Storage 設定。")}finally{saveBtn.disabled=false}};
+$("saveExchange").onclick=()=>{const n=Number($("exchange").value);if(!n||n<=0){alert("請輸入實際兌換到的越南盾金額。");return}if(totalSpent()>n&&!confirm("目前已記帳金額大於輸入的兌換金額，仍要儲存嗎？"))return;state.exchange=n;persist();alert("兌換金額已儲存！")};
+$("saveNames").onclick=()=>{document.querySelectorAll("[data-person]").forEach(x=>{state.people[Number(x.dataset.person)]=x.value.trim()||"旅伴"+(Number(x.dataset.person)+1)});persist();alert("旅伴姓名已更新！")};
+$("export").onclick=()=>{download("河內六人記帳備份.json",JSON.stringify(state,null,2),"application/json")};
+$("csv").onclick=()=>{const rows=[["日期","類別","項目","總金額(VND)","分攤成員","每人分攤(VND)","備註"],...state.expenses.map(e=>[e.date,e.category,e.item,e.amount,e.shares.map(i=>state.people[i]).join("、"),Math.round(e.amount/e.shares.length),e.memo])];download("河內六人開銷.csv","﻿"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")};
+function download(name,data,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.people)||!Array.isArray(x.expenses))throw 0;if(confirm("匯入會取代目前這台裝置的帳本資料，確定繼續？")){state={...state,...x};persist();alert("匯入完成")}}catch(err){alert("檔案格式不正確，無法匯入。")}e.target.value=""};
+
+const savedCloud=JSON.parse(localStorage.getItem("hanoi6cloud")||"{}");
+$("sbUrl").value=savedCloud.url||"";$("sbKey").value=savedCloud.key||"";
+$("saveCloudConfig").onclick=()=>{
+ const url=$("sbUrl").value.trim(),key=$("sbKey").value.trim();
+ if(!/^https:\/\/.+\.supabase\.co$/.test(url)||!key){alert("請確認 Supabase Project URL 與公開 anon / publishable key。");return}
+ localStorage.setItem("hanoi6cloud",JSON.stringify({url,key}));supabaseClient=window.supabase.createClient(url,key);
+ setCloudStatus("設定已儲存","","雲端設定已儲存，請輸入登入 Email 與密碼。");
 };
-$("sbUrl").value=localStorage.getItem("hanoi6-url")||"";$("sbKey").value=localStorage.getItem("hanoi6-key")||"";
-$("localBtn").onclick=()=>{localMode=true;$("loginPanel").classList.add("hidden");$("app").classList.remove("hidden");render();$("syncStatus").textContent="本機模式：資料只保存在目前裝置";}
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.add("hidden"));$("tab-"+b.dataset.tab).classList.remove("hidden");});
-$("saveExchange").onclick=async()=>{state.exchangeVnd=Number($("exchangeVnd").value||0);await cloudSave();render();};
-$("receipt").onchange=()=>{receiptFile=$("receipt").files[0]||null;if(receiptFile){$("preview").src=URL.createObjectURL(receiptFile);$("preview").classList.remove("hidden");}};
-$("ocrBtn").onclick=async()=>{
-if(!receiptFile){$("ocrStatus").textContent="請先拍照或選擇收據照片。";return;}
-$("ocrStatus").textContent="正在辨識收據，請稍候…";
-try{const result=await Tesseract.recognize(receiptFile,"eng",{logger:m=>{if(m.status==="recognizing text")$("ocrStatus").textContent="辨識中 "+Math.round(m.progress*100)+"%";}});
-const txt=result.data.text;const nums=[...txt.matchAll(/(?:VND|VNĐ|đ|₫)?\s*([0-9][0-9., ]{2,})\s*(?:VND|VNĐ|đ|₫)?/gi)].map(x=>Number(x[1].replace(/[., ]/g,""))).filter(n=>n>=1000&&n<100000000);
-if(nums.length)$("amount").value=Math.max(...nums);
-$("merchant").value=$("merchant").value||txt.split("\n").map(s=>s.trim()).find(s=>s.length>3&&s.length<60)||"";
-$("ocrStatus").textContent=nums.length?"已擷取文字並猜測金額，請核對後再新增。":"已完成文字辨識，未能可靠判斷金額，請手動輸入。";
-}catch(e){$("ocrStatus").textContent="辨識失敗，請手動輸入。 "+e.message;}
-};
-$("addExpense").onclick=async()=>{
-const amount=Number($("amount").value),splits=[...$("splitMembers").querySelectorAll("input:checked")].map(x=>Number(x.value));
-if(!amount||amount<=0||!splits.length){$("addStatus").textContent="請輸入有效金額並至少選擇一位分帳旅伴。";return;}
-let photoPath=null,photoUrl=null;
-try{
-if(receiptFile&&supabase&&user){const ext=(receiptFile.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase();photoPath=user.id+"/"+crypto.randomUUID()+"."+ext;
-const {error}=await supabase.storage.from("receipts").upload(photoPath,receiptFile,{contentType:receiptFile.type||"image/jpeg",upsert:false});if(error)throw error;
-const {data}=await supabase.storage.from("receipts").createSignedUrl(photoPath,60*60*24*365);photoUrl=data?.signedUrl||null;
-}else if(receiptFile){photoUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(receiptFile);});}
-state.expenses.push({id:crypto.randomUUID(),merchant:$("merchant").value.trim()||$("category").value,amount,date:$("date").value||new Date().toISOString().slice(0,10),category:$("category").value,payer:Number($("payer").value),splits,memo:$("memo").value,photoPath,photoUrl,createdAt:new Date().toISOString()});
-await cloudSave();["merchant","amount","memo"].forEach(id=>$(id).value="");$("receipt").value="";receiptFile=null;$("preview").classList.add("hidden");$("ocrStatus").textContent="";$("addStatus").textContent="已新增消費。";render();document.querySelector('[data-tab="expenses"]').click();
-}catch(e){$("addStatus").textContent="新增失敗："+e.message;}
-};
-$("expenseList").onclick=async ev=>{const id=ev.target.dataset.delete;if(!id)return;const e=state.expenses.find(x=>x.id===id);if(!confirm("確定刪除此筆消費？"))return;
-if(e?.photoPath&&supabase){await supabase.storage.from("receipts").remove([e.photoPath]);}
-state.expenses=state.expenses.filter(x=>x.id!==id);await cloudSave();render();};
-$("savePeople").onclick=async()=>{state.members=[...document.querySelectorAll("[data-member]")].map((x,i)=>x.value.trim()||"旅伴"+(i+1));await cloudSave();render();};
-$("exportCsv").onclick=()=>{const rows=[["日期","項目","分類","金額VND","付款人","分帳對象","備註"],...state.expenses.map(e=>[e.date,e.merchant,e.category,e.amount,state.members[e.payer],e.splits.map(i=>state.members[i]).join("、"),e.memo])];const csv="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");download("河內六人消費紀錄.csv",csv,"text/csv;charset=utf-8");};
-$("backup").onclick=()=>download("河內六人記帳備份.json",JSON.stringify(state,null,2),"application/json");
-function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
-$("date").value=new Date().toISOString().slice(0,10);
-render();
+$("cloudLogin").onclick=()=>connectCloud().catch(e=>setCloudStatus("連線失敗","error",e.message||"請稍後再試"));
+$("cloudLogout").onclick=()=>disconnectCloud();
+tabs();render();
 </script></body></html>
